@@ -25,7 +25,13 @@ function go(v,to){
  const swap=()=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));cur=v;
   scrollTo(0,0);if(v==='shop'){renderGrid();if(!shopAlertShown){showShopAlert();shopAlertShown=true}}if(v==='art'&&!galleryRendered)renderGal();scheduleViewportUpdate();if(to)setTimeout(()=>document.getElementById(to)?.scrollIntoView(),50)};
- if(v===cur){busy=false;if(to)document.getElementById(to)?.scrollIntoView({behavior:'smooth'});return}
+ if(v===cur){
+  busy=false;
+  const behavior = reducedMotion.matches ? 'instant' : 'smooth';
+  if(to)document.getElementById(to)?.scrollIntoView({behavior});
+  else if(v==='home')scrollTo({top:0,behavior});
+  return;
+ }
  wipe.classList.remove('out');wipe.classList.add('in');
  setTimeout(()=>{swap();wipe.classList.add('out');wipe.classList.remove('in')},780);
  setTimeout(()=>{wipe.classList.remove('out');busy=false},1560);

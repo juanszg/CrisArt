@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <g id="petal">
+      <path d="M240 149C199 106 214 59 240 43c26 16 41 63 0 106Z" fill="currentColor" stroke="#fff2cf" stroke-width="2"/>
+      <path d="m240 57 12 21-12 21-12-21z" fill="#fff2cf"/>
+      <path d="M240 109v20" stroke="#fff2cf" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="cheek">
+      <path d="M188 196q16 13 31 9-17 15-31-9Z" fill="#df3d82"/>
+      <circle cx="199" cy="220" r="3" fill="#243568"/>
+      <circle cx="209" cy="224" r="2.5" fill="#243568"/>
+      <circle cx="219" cy="226" r="2" fill="#243568"/>
+    </g>
+  </defs>
+  <circle cx="240" cy="180" r="154" fill="#1f3976" stroke="#7797c2" stroke-dasharray="3 7" stroke-width="2"/>
+  <g>
+    <use href="#petal" color="#f6ac38"/>
+    <use href="#petal" color="#ed6474" transform="rotate(30 240 180)"/>
+    <use href="#petal" color="#ef7647" transform="rotate(60 240 180)"/>
+    <use href="#petal" color="#1dbca1" transform="rotate(90 240 180)"/>
+    <use href="#petal" color="#8867df" transform="rotate(120 240 180)"/>
+    <use href="#petal" color="#ed6474" transform="rotate(150 240 180)"/>
+    <use href="#petal" color="#f6ac38" transform="rotate(180 240 180)"/>
+    <use href="#petal" color="#ed6474" transform="rotate(210 240 180)"/>
+    <use href="#petal" color="#8867df" transform="rotate(240 240 180)"/>
+    <use href="#petal" color="#1dbca1" transform="rotate(270 240 180)"/>
+    <use href="#petal" color="#ef7647" transform="rotate(300 240 180)"/>
+    <use href="#petal" color="#ed6474" transform="rotate(330 240 180)"/>
+  </g>
+  <g stroke="#273468" stroke-width="5" stroke-linejoin="round">
+    <path d="M185 154c-39-1-45-43-23-54 14-7 33 10 42 27zm110 0c39-1 45-43 23-54-14-7-33 10-42 27z" fill="#ffa954"/>
+    <path d="M180 135q-20-9-15-21 11-2 22 12m113 9q20-9 15-21-11-2-22 12" fill="#e95a87"/>
+    <path d="M240 102c43 0 76 25 76 70 0 27-17 60-39 78q-37 21-74 0c-22-18-39-51-39-78 0-45 33-70 76-70Z" fill="#ffd671"/>
+    <path d="M207 141l33-27 33 27-33 35Z" fill="#34bfb0"/>
+    <path d="M173 160q27-25 58 13-34 26-58-13Zm134 0q-27-25-58 13 34 26 58-13Z" fill="#fff5cb"/>
+    <path d="M240 200c-49-27-57 35-23 41 10 2 17-2 23-8 6 6 13 10 23 8 34-6 26-68-23-41Z" fill="#fff5cb"/>
+    <path d="M220 198q20-14 40 0l-20 22Z" fill="#cf477c"/>
+    <path d="M240 221v12" fill="none"/>
+  </g>
+  <path d="m240 125 10 15-10 15-10-15Z" fill="#fff5cb"/>
+  <g fill="#243568"><circle cx="204" cy="169" r="8"/><circle cx="276" cy="169" r="8"/></g>
+  <g fill="#fff"><circle cx="206" cy="166" r="2.6"/><circle cx="278" cy="166" r="2.6"/></g>
+  <use href="#cheek"/>
+  <use href="#cheek" transform="translate(480 0) scale(-1 1)"/>
+  <g fill="#ffe7a3">
+    <path d="m76 122 6 12 12 6-12 6-6 12-6-12-12-6 12-6zm328 83 6 12 12 6-12 6-6 12-6-12-12-6 12-6z"/>
+    <circle cx="111" cy="254" r="5"/><circle cx="373" cy="104" r="5"/>
+  </g>
+</svg>

@@ -7,9 +7,12 @@
         <h1 id="galleryTitle">Toda su <em>arte</em></h1>
         <span>Catrinas, calacas y dioramas hechos a mano.</span>
       </div>
-      <div class="art-dance__shapes" aria-hidden="true">
-        <i class="sun"></i><i class="arch"></i><i class="triangle"></i>
-        <i class="disc"></i><i class="steps"></i><i class="ring"></i>
+      <div class="art-dance__shapes">
+        <i class="sun" aria-hidden="true"></i>
+        <i class="triangle" aria-hidden="true"></i>
+        <i class="disc" aria-hidden="true"></i>
+        <i class="ring" aria-hidden="true"></i>
+        <img class="art-lion" src="/img/alebrije-leon.svg" width="480" height="360" alt="León alebrije de melena multicolor" />
       </div>
     </div>
     <div class="featured-art"><h2>Piezas destacadas</h2><div class="featured-art__grid">
@@ -62,9 +65,20 @@
   .art-dance__shapes {
     position: relative;
     width: 100%;
-    max-width: 590px;
+    max-width: 510px;
     justify-self: center;
-    aspect-ratio: 2.8;
+    display: grid;
+    place-items: center;
+  }
+  .art-lion {
+    width: 81%;
+    height: auto;
+    position: relative;
+    animation: lion-float 7s ease-in-out infinite alternate;
+  }
+  @keyframes lion-float {
+    from { transform: translateY(2%) rotate(-2deg); }
+    to { transform: translateY(-2%) rotate(2deg); }
   }
   :where(.art-dance) i {
     position: absolute;
@@ -72,49 +86,33 @@
     animation: sway 9s ease-in-out infinite alternate;
   }
   .sun {
-    width: 25%;
-    top: 5%;
-    left: 6%;
+    width: 12%;
+    top: 12%;
+    left: 4%;
     border-radius: 50%;
     background: #ffcc52;
   }
-  .arch {
-    left: 15%;
-    bottom: 0;
-    width: 27%;
-    border-radius: 50% 50% 0 0;
-    background: repeating-radial-gradient(circle at 50% 100%, #ff7969 0 7%, #172e69 7.5% 11%);
-    animation-delay: -4s;
-  }
   .triangle {
-    width: 21%;
-    top: 4%;
-    left: 39%;
+    width: 13%;
+    bottom: 9%;
+    left: 7%;
     background: #9ce3cd;
     clip-path: polygon(50% 0,100% 100%,0 100%);
     rotate: 15deg;
     animation-delay: -7s;
   }
   .disc {
-    left: 50%;
-    bottom: 2%;
-    width: 14%;
-    background: #a79aff;
+    right: 6%;
+    bottom: 14%;
+    width: 9%;
+    background: #ff7969;
     border-radius: 50%;
     animation-delay: -2s;
   }
-  .steps {
-    width: 28%;
-    right: 6%;
-    bottom: 2%;
-    background: #ff7969;
-    clip-path: polygon(0 66%,33% 66%,33% 33%,66% 33%,66% 0,100% 0,100% 100%,0 100%);
-    animation-delay: -6s;
-  }
   .ring {
-    width: 21%;
-    left: 66%;
-    top: -4%;
+    width: 14%;
+    right: 5%;
+    top: 10%;
     border-radius: 50%;
     background: radial-gradient(circle, transparent 42%, #fff7e7 43%);
     animation-delay: -3s;
@@ -130,6 +128,6 @@
     .art-dance__shapes { max-width: 340px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .art-dance i { animation: none; }
+    .art-dance i, .art-lion { animation: none; }
   }
 </style>
