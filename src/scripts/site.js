@@ -147,14 +147,17 @@ $('#obra').addEventListener('keydown',e=>{const item=e.target.closest('[data-rec
 $('#gal').onclick=e=>{const b=e.target.closest('button');if(b){list=GAL.filter(g=>gf==='Todo'||g[2]===gf);show(+b.dataset.i)}};
 const closeLb=()=>{if(!$('#lb').classList.contains('on'))return;resetSlide();$('#lb').classList.remove('on');$('#lb').setAttribute('aria-hidden','true');document.body.classList.remove('lightbox-open');lightboxFocus?.focus?.();lightboxFocus=null};
 $('#lb').onclick=e=>{if(e.target.id==='lb')closeLb()};
-$('#lclose').onclick=closeLb;$('#lprev').onclick=()=>show(li-1);$('#lnext').onclick=()=>show(li+1);
+$('#lclose').onclick = closeLb;
+$('#lprev').onclick = () => settleSlide(-1);
+$('#lnext').onclick = () => settleSlide(1);
 
 function trackPosition(distance) {
   return 'translate3d(calc(-100% + ' + distance + 'px), 0, 0)';
 }
 
 function settleSlide(direction) {
-  const { width, distance } = drag;
+  if (slide || list.length < 2) return;
+  const { width, distance } = drag ?? { width: track.clientWidth, distance: 0 };
   drag = null;
   if (reducedMotion.matches || !track.animate || (!direction && !distance)) {
     if (direction) show(li + direction);
@@ -211,7 +214,7 @@ lightbox.addEventListener('touchend', event => {
   const advance = Math.abs(dx) >= 42 && Math.abs(dx) >= Math.abs(dy) * 1.5;
   settleSlide(advance ? -Math.sign(dx) : 0);
 }, { passive: true });
-addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1);if(e.key==='Escape')closeLb();if(e.key==='Tab'){const controls=[...$('#lb').querySelectorAll('button')],first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='ArrowLeft')settleSlide(-1);if(e.key==='ArrowRight')settleSlide(1);if(e.key==='Escape')closeLb();if(e.key==='Tab'){const controls=[...$('#lb').querySelectorAll('button')],first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 document.querySelectorAll('[data-ph]').forEach(i=>i.src=PH[i.dataset.ph]);
 
 /* ---- carrito ---- */
@@ -235,6 +238,28 @@ $('#mq').innerHTML=[...words,...words].map(w=>`<span>${w}</span><span>●</span>
 $('#mq').innerHTML+=$('#mq').innerHTML;
 function observe(){document.querySelectorAll('.view.on .rv:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.88)e.classList.add('in')})}
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.faq-list details').forEach(item => {
+  const summary = item.querySelector('summary');
+  let motion;
+  let expanding = false;
+  summary.addEventListener('click', event => {
+    if (!item.animate || reducedMotion.matches) return;
+    event.preventDefault();
+    const start = item.offsetHeight;
+    expanding = motion ? !expanding : !item.open;
+    motion?.cancel();
+    item.open = true;
+    const end = expanding ? item.offsetHeight : summary.offsetHeight + 1;
+    motion = item.animate(
+      [{ height: start + 'px' }, { height: end + 'px' }],
+      { duration: 340, easing: 'cubic-bezier(.22,.72,.22,1)' }
+    );
+    motion.onfinish = () => {
+      item.open = expanding;
+      motion = null;
+    };
+  });
+});
 const shopHero = $('.shop-hero');
 const catalogTiles = $('.catalog-tiles');
 let viewportFrame = 0;

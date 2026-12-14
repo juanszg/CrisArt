@@ -2,18 +2,97 @@
 ---
 <section id="servicios"><div class="wrap">
     <h2 class="rv">Servicios</h2>
-    <div class="sv rv">
+    <div class="service-notes rv">
       <article>
-        <svg class="ic" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#e8382b"/><circle cx="36" cy="36" r="12" fill="#f6c20f"/></svg>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path fill="#fff9e9" stroke="#233468" stroke-width="4" d="M37 81C6 69 15 20 60 20s54 49 23 61v16q-23 14-46 0Z"/>
+          <g fill="#233468">
+            <circle cx="41" cy="59" r="14"/><circle cx="79" cy="59" r="14"/>
+            <path d="M60 70l-6 10h12Z"/>
+          </g>
+          {[41,79].map(x => <g>
+            <circle cx={x} cy="59" r="9" fill="#ffb72f" stroke="#ff7667" stroke-width="5" stroke-dasharray="3 4"/>
+            <circle cx={x} cy="59" r="4" fill="#233468"/>
+          </g>)}
+          <path d="M42 89q18 7 36 0M51 87v10m9-9v10m9-11v10" fill="none" stroke="#233468" stroke-width="3" stroke-linecap="round"/>
+          <path fill="#159c84" d="M60 32Q39 4 22 26q15 15 38 6Q81 4 98 26 83 41 60 32"/>
+          {Array.from({length:8},(_,i) => <ellipse cx="60" cy="17" rx="6" ry="10" fill="#ed4e62" transform={`rotate(${i*45} 60 28)`}/>)}
+          <circle cx="60" cy="28" r="8" fill="#ffcd45"/>
+        </svg>
         <h3>Talleres</h3><p>Aprende a modelar y pintar tu propia pieza. Grupos de máximo 10 personas, con kit de materiales incluido.</p>
       </article>
       <article>
-        <svg class="ic" viewBox="0 0 72 72"><rect x="2" y="2" width="68" height="68" fill="#f6c20f"/><path d="M2 70 70 2" stroke="#141414" stroke-width="8"/></svg>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M18 66Q3 18 56 14c41-3 65 36 45 57-11 12-29-5-35 9-6 15 14 24-3 27Q29 112 18 66Z" fill="#fff2ca" stroke="#233468" stroke-width="4"/>
+          <circle cx="44" cy="73" r="10" fill="#233468"/>
+          <circle cx="31" cy="46" r="9" fill="#ee5266"/><circle cx="53" cy="31" r="9" fill="#ffae22"/>
+          <circle cx="77" cy="36" r="9" fill="#149c88"/><circle cx="91" cy="55" r="8" fill="#4951ca"/>
+          <path d="M64 82 105 8Q112 4 113 12L77 90Z" fill="#f97543" stroke="#233468" stroke-width="3"/>
+          <path d="M64 80Q46 84 48 111q29-5 29-22Z" fill="#415ccc" stroke="#233468" stroke-width="3"/>
+          <path d="m66 76 14 9" stroke="#fff" stroke-width="5"/>
+        </svg>
         <h3>Piezas por encargo</h3><p>Catrinas y figuras a tu medida, en el color y tamaño que necesites para tu ofrenda.</p>
       </article>
       <article>
-        <svg class="ic" viewBox="0 0 72 72"><polygon points="36,2 70,70 2,70" fill="#1b14a0"/><circle cx="36" cy="50" r="10" fill="#e8382b"/></svg>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <g stroke="#233468" stroke-width="4" stroke-linejoin="round">
+            <path d="M14 40 60 19l46 21v49l-46 21-46-21Z" fill="#ffbf42"/>
+            <path d="m14 40 46 21 46-21-46-21Z" fill="#fff2ca"/>
+            <path d="M60 61v49l46-21V40Z" fill="#f78a59"/>
+          </g>
+          <path d="M37 99V51L83 30m0 69V51L37 30" stroke="#e34764" stroke-width="10" fill="none"/>
+          <path d="M60 39C-3 21 64-17 60 39c4-56 63-18 0 0Z" stroke="#e34764" stroke-width="8" fill="none"/>
+          <circle cx="60" cy="39" r="7" fill="#233468"/>
+        </svg>
         <h3>Envíos</h3><p>Sus piezas viajan a otros países desde hace varios años. Escríbele por WhatsApp para cotizar.</p>
       </article>
     </div>
   </div></section>
+<style>
+  #servicios { background: #fff9ec; color: #1d3461; }
+  .service-notes {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: clamp(18px, 3vw, 38px);
+    margin-top: 42px;
+    padding: 18px 6px 24px;
+  }
+  article {
+    position: relative;
+    padding: 26px clamp(20px, 2.5vw, 36px) 32px;
+    background: #ffe299;
+    border-radius: 4px 4px 22px 5px;
+    box-shadow: 0 10px 14px -8px #51391650;
+    rotate: -1.5deg;
+    transition: rotate .4s, translate .4s;
+  }
+  article:nth-child(2) { background: #c9eee5; rotate: 1.5deg; }
+  article:last-child { background: #ffd4c5; rotate: -1deg; }
+  article::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 34%;
+    width: 32%;
+    height: 26px;
+    background: repeating-linear-gradient(45deg,#b1c7eeaa 0 6px,#dbe7fbaa 6px 12px);
+    rotate: -5deg;
+  }
+  svg {
+    width: 108px;
+    display: block;
+    rotate: -9deg;
+    filter: drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 3px white) drop-shadow(0 -3px white) drop-shadow(2px 5px 2px #25336033);
+    transition: rotate .5s ease;
+  }
+  h3 { font-size: 2rem; margin: 20px 0 10px; }
+  p { margin: 0; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    article:hover { rotate: 0deg; translate: 0 -5px; }
+    article:hover svg { rotate: 6deg; }
+  }
+  @media (max-width: 800px) {
+    .service-notes { grid-template-columns: 1fr; gap: 36px; margin-top: 24px; }
+    svg { width: 82px; }
+  }
+</style>
