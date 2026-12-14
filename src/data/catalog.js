@@ -36,7 +36,8 @@ GAL.push(...NEW_GALLERY);
 const catrinaPrices = [1500,1500,1600,1500,1500,1700,1500,1500,1500,1700,1700,1700,1700,1700,600,600,1500,1700,1800];
 const catrinas = PRODUCTS.filter((product) => product.c === 'Catrinas');
 catrinas.slice(0, catrinaPrices.length).forEach((product, index) => {
-  product.p = catrinaPrices[index];
+  // La bruja conserva su precio propio sin desplazar las posiciones de la lista.
+  if (product.id !== 40) product.p = catrinaPrices[index];
   product.size = index === 14 || index === 15 ? '30 cm' : '57 cm';
 });
 const witch = PRODUCTS.find((product) => product.n === 'Bruja con rebozo');

@@ -137,6 +137,17 @@ function show(index) {
 const recentWorks=[...document.querySelectorAll('#obra [data-recent-index]')].map(el=>{const img=el.querySelector('img'),title=el.querySelector('figcaption strong')?.textContent.trim()||img.alt;return[img.getAttribute('src'),title,'Obra reciente']});
 function showRecent(index){list=recentWorks;show(index)}
 const featuredPieces = [...document.querySelectorAll('.featured-art figure')];
+const courseButtons = [...document.querySelectorAll('[data-course-photo]')];
+const coursePhotos = courseButtons.map(button => {
+  const image = button.querySelector('img');
+  return [image.getAttribute('src'), image.alt, 'Cursos'];
+});
+courseButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    list = coursePhotos;
+    show(index);
+  });
+});
 const featuredPhotos = featuredPieces.map(figure => {
   const image = figure.querySelector('img');
   return [image.getAttribute('src'), image.alt, 'Piezas destacadas'];
@@ -268,16 +279,29 @@ document.querySelectorAll('.faq-list details').forEach(item => {
 });
 const shopHero = $('.shop-hero');
 const catalogTiles = $('.catalog-tiles');
+const courses = $('#v-courses');
+const courseObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('revealed');
+    courseObserver.unobserve(entry.target);
+  }
+}, { threshold: .05 });
+courseButtons.forEach(button => courseObserver.observe(button));
 let viewportFrame = 0;
 function scheduleViewportUpdate() {
   if (viewportFrame) return;
   viewportFrame = requestAnimationFrame(() => {
     viewportFrame = 0;
+    const tileOffset = -(Math.max(0, scrollY) * .16 % 176) + 'px';
+    if (cur === 'courses' && !reducedMotion.matches) {
+      courses.style.setProperty('--course-offset', tileOffset);
+    }
     if (cur === 'shop' && !reducedMotion.matches) {
       const top = shopHero.getBoundingClientRect().top;
       const offset = Math.max(0, Math.min(60, -top * .24));
       shopHero.style.setProperty('--tile-offset', offset + 'px');
-      catalogTiles.style.transform = 'translateY(-' + ((scrollY * .16) % 176) + 'px)';
+      catalogTiles.style.transform = 'translateY(' + tileOffset + ')';
     }
     observe();
   });

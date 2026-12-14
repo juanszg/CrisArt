@@ -1,0 +1,152 @@
+---
+import WorkshopSection from './WorkshopSection.astro';
+
+const pages = [
+  'Calendario de octubre y horarios de Catrinas tradicionales',
+  'Costo, materiales y contenido del taller de Catrinas tradicionales',
+  'Contacto de Cris Art para apartar tu lugar',
+];
+const photos = [
+  [8, 'Modelado de las figuras con papel maché'],
+  [7, 'Una tarde de pintura en el taller'],
+  [1, 'Primeros detalles de los vestidos'],
+  [2, 'Catrina azul con flores naranjas'],
+  [3, 'Catrina negra con una ofrenda iluminada'],
+  [4, 'Calavera con un músico y su perro'],
+  [5, 'Catrín de sombrero de copa y moño naranja'],
+  [6, 'Catrín y catrina de gala con cempasúchil'],
+] as const;
+---
+<div class="view" id="v-courses">
+  <h1>Cursos</h1>
+  <WorkshopSection />
+  <section class="traditional">
+    <div class="wrap">
+      <h2>Catrinas tradicionales</h2>
+      <p>Aprende a crear una catrina para tu ofrenda desde cero. La edición de octubre incluyó cuatro clases de cuatro horas, materiales y reconocimiento.</p>
+      <div class="posters">
+        {pages.map((label, index) => (
+          <button type="button" data-course-photo aria-haspopup="dialog">
+            <img src={`/img/cursos/guia-${index + 1}.webp`} loading="lazy" decoding="async" alt={label} />
+          </button>
+        ))}
+      </div>
+      <div class="course-actions">
+        <a class="btn b" href="/taller-catrinas-tradicionales.pdf" download="Taller Catrinas tradicionales.pdf">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          Descargar PDF del taller
+        </a>
+        <a class="btn r" href="https://wa.me/525543583381?text=Hola%20Cris%2C%20quisiera%20conocer%20las%20pr%C3%B3ximas%20fechas%20del%20taller%20de%20Catrinas%20tradicionales." target="_blank" rel="noopener noreferrer">Consultar próximas fechas</a>
+      </div>
+    </div>
+  </section>
+  <section class="workshop-gallery">
+    <div class="wrap">
+      <h2>Del papel a la ofrenda</h2>
+      <div class="photos">
+        {photos.map(([id, label]) => (
+          <button type="button" data-course-photo aria-haspopup="dialog">
+            <img src={`/img/cursos/taller-${id}.webp`}
+              srcset={`/img/cursos/taller-${id}-560.webp 560w, /img/cursos/taller-${id}.webp ${id >= 7 ? 1600 : 1200}w`}
+              sizes={id >= 7 ? '50vw' : '(max-width: 700px) 46vw, 30vw'}
+              loading="lazy" decoding="async" alt={label} />
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>
+<style>
+  h1 {
+    background: #ffce62;
+    text-align: center;
+    padding: 28px 0;
+    color: #172e69;
+    font-size: clamp(3rem,7vw,5rem);
+  }
+  #v-courses > h1, #v-courses > :global(section) {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  #v-courses > h1::before, #v-courses > :global(section)::before {
+    content: "";
+    position: absolute;
+    inset: -176px 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/img/talavera-shop.svg') center top / 176px repeat;
+    opacity: .12;
+    transform: translateY(calc(-1 * var(--course-offset, 0px)));
+  }
+  #v-courses > :global(.taller)::before {
+    filter: brightness(0) invert(1);
+    opacity: .1;
+  }
+  .traditional { background: #fff6e5; }
+  .traditional h2 { color: #ae4214; }
+  .traditional p { max-width: 62ch; margin-block: 20px; }
+  .workshop-gallery { background: #e2f2ed; }
+  .photos, .posters {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: clamp(12px,2vw,26px);
+    margin-top: 30px;
+  }
+  .posters { margin-bottom: 32px; }
+  .course-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .course-actions .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 0;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .course-actions svg { flex: none; }
+  button {
+    grid-column: span 2;
+    border: 0;
+    padding: 0;
+    background: white;
+    cursor: zoom-in;
+    box-shadow: 0 7px 18px #173b671c;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #v-courses :global([data-course-photo]) {
+      transition: translate .45s ease, box-shadow .45s ease;
+    }
+    #v-courses :global([data-course-photo].revealed) {
+      animation: course-entry .72s cubic-bezier(.2,.7,.3,1) var(--entry-delay, 0ms) backwards;
+    }
+    button:nth-child(3n+2) { --entry-delay: 70ms; }
+    button:nth-child(3n) { --entry-delay: 140ms; }
+  }
+  @keyframes course-entry {
+    from { opacity: 0; transform: translateY(16px) scale(.985); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #v-courses :global([data-course-photo]:hover) {
+      translate: 0 -5px;
+      box-shadow: 0 14px 28px #173b6730;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #v-courses { --course-offset: 0px !important; }
+  }
+  img { width: 100%; aspect-ratio: 3/4; object-fit: contain; }
+  .posters img { aspect-ratio: 17/22; }
+  .photos button:nth-child(-n+2) { grid-column: span 3; }
+  .photos button:nth-child(-n+2) img { aspect-ratio: 4/3; }
+  @media (max-width: 700px) {
+    .course-actions { flex-direction: column; }
+    .course-actions .btn { padding: 14px 10px; font-size: 1rem; letter-spacing: .01em; }
+    .posters button, .photos button:nth-child(-n+2) { grid-column: 1/-1; }
+    .photos button { grid-column: span 3; }
+  }
+</style>

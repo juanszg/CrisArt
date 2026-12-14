@@ -152,8 +152,7 @@ nav button:hover::after,nav button.on::after{transform:scaleX(1)}
 /* taller */
 .taller{background:var(--blue);color:var(--paper)}
 .taller .wrap{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
-.poster{background:#fff;padding:10px;border:4px solid var(--ink);box-shadow:14px 14px 0 var(--yellow);transform:rotate(-2.5deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-.poster:hover{transform:rotate(0) scale(1.03)}
+.poster{background:#fff;padding:10px;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--yellow);cursor:zoom-in}
 .taller h2{color:var(--yellow);margin-bottom:18px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
 .facts div{border:3px solid var(--paper);padding:12px 14px}

@@ -224,8 +224,8 @@ export const NEW_PRODUCTS = [
     "id": 37,
     "n": "Diorama de escritorio con Snoopy",
     "c": "Dioramas",
-    "p": 1800,
-    "d": "Pequeña escena de escritorio con personajes, computadora y accesorios sobre una base oscura. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 450,
+    "d": "Pequeña escena de escritorio con personajes, computadora y accesorios sobre una base oscura.",
     "f": "extra-033",
     "photos": [
       "extra-033"
@@ -246,8 +246,8 @@ export const NEW_PRODUCTS = [
     "id": 39,
     "n": "La Muerte de manto oscuro",
     "c": "Halloween",
-    "p": 2200,
-    "d": "Figura fantástica con capucha negra, rostro expresivo y una base escénica de ambiente nocturno. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 670,
+    "d": "Figura fantástica con capucha negra, rostro expresivo y una base escénica de ambiente nocturno.",
     "f": "extra-035",
     "photos": [
       "extra-035"
@@ -257,8 +257,8 @@ export const NEW_PRODUCTS = [
     "id": 40,
     "n": "Catrina con rebozo violeta y canasta",
     "c": "Catrinas",
-    "p": 1800,
-    "d": "Figura de vestido amarillo, rebozo tejido morado y una pequeña canasta de frutas. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 500,
+    "d": "Figura de vestido amarillo, rebozo tejido morado y una pequeña canasta de frutas.",
     "f": "extra-036",
     "photos": [
       "extra-036"
@@ -268,8 +268,8 @@ export const NEW_PRODUCTS = [
     "id": 41,
     "n": "Bruja de sombrero naranja y girasol",
     "c": "Halloween",
-    "p": 1900,
-    "d": "Bruja de cabello claro con sombrero alto naranja, girasol y vestuario negro. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 500,
+    "d": "Bruja de cabello claro con sombrero alto naranja, girasol y vestuario negro.",
     "f": "extra-037",
     "photos": [
       "extra-037",
@@ -280,8 +280,8 @@ export const NEW_PRODUCTS = [
     "id": 42,
     "n": "Cabaña de piedra con puerta arqueada",
     "c": "Dioramas",
-    "p": 2600,
-    "d": "Casita rústica de piedra con techo inclinado, puerta de arco y textura de ladrillo en la fachada. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 700,
+    "d": "Casita rústica de piedra con techo inclinado, puerta de arco y textura de ladrillo en la fachada.",
     "f": "extra-039",
     "photos": [
       "extra-039"
@@ -291,8 +291,8 @@ export const NEW_PRODUCTS = [
     "id": 43,
     "n": "Diorama navideño de invierno",
     "c": "Dioramas",
-    "p": 2100,
-    "d": "Escena circular nevada con figuras de temporada y un árbol decorado en el centro. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 1700,
+    "d": "Escena circular nevada con figuras de temporada y un árbol decorado en el centro.",
     "f": "extra-040",
     "photos": [
       "extra-040"
@@ -302,8 +302,8 @@ export const NEW_PRODUCTS = [
     "id": 44,
     "n": "Bosque miniatura de hongos",
     "c": "Dioramas",
-    "p": 1900,
-    "d": "Paisaje de bosque en miniatura con hongos, troncos y pequeños detalles de jardín. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 750,
+    "d": "Paisaje de bosque en miniatura con hongos, troncos y pequeños detalles de jardín.",
     "f": "extra-041",
     "photos": [
       "extra-041",
@@ -314,8 +314,8 @@ export const NEW_PRODUCTS = [
     "id": 45,
     "n": "Fachada azul de tienda antigua",
     "c": "Dioramas",
-    "p": 2800,
-    "d": "Edificio miniatura de dos niveles con escaparate azul, toldo amarillo y detalles de estilo urbano. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 1700,
+    "d": "Edificio miniatura de dos niveles con escaparate azul, toldo amarillo y detalles de estilo urbano.",
     "f": "extra-043",
     "photos": [
       "extra-043"
@@ -325,8 +325,8 @@ export const NEW_PRODUCTS = [
     "id": 46,
     "n": "Casa miniatura con comedor y patio",
     "c": "Dioramas",
-    "p": 4200,
-    "d": "Casa de varios niveles con fachada colorida, interior amueblado, plantas y pequeños accesorios. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 1700,
+    "d": "Casa de varios niveles con fachada colorida, interior amueblado, plantas y pequeños accesorios.",
     "f": "extra-044",
     "photos": [
       "extra-044",
@@ -348,8 +348,8 @@ export const NEW_PRODUCTS = [
     "id": 48,
     "n": "Reloj de mesa con detalles otoñales",
     "c": "Dioramas",
-    "p": 1600,
-    "d": "Pieza de sobremesa con forma de reloj y pequeños elementos decorativos en tonos cálidos. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 700,
+    "d": "Pieza de sobremesa con forma de reloj y pequeños elementos decorativos en tonos cálidos.",
     "f": "extra-046",
     "photos": [
       "extra-046"
@@ -359,8 +359,8 @@ export const NEW_PRODUCTS = [
     "id": 49,
     "n": "Nido de polluelos decorativo",
     "c": "Figuras",
-    "p": 950,
-    "d": "Composición pequeña de polluelos y hojas secas presentada sobre una base discreta. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 250,
+    "d": "Composición pequeña de polluelos y hojas secas presentada sobre una base discreta.",
     "f": "extra-047",
     "photos": [
       "extra-047"
@@ -370,8 +370,8 @@ export const NEW_PRODUCTS = [
     "id": 50,
     "n": "Jack y el faro luminoso",
     "c": "Halloween",
-    "p": 2200,
-    "d": "Escena nocturna con un esqueleto junto a un faro de colores y luces integradas. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 950,
+    "d": "Escena nocturna con un esqueleto junto a un faro de colores y luces integradas.",
     "f": "extra-048",
     "photos": [
       "extra-048"
@@ -381,8 +381,8 @@ export const NEW_PRODUCTS = [
     "id": 51,
     "n": "Muñeca mexicana de trenzas y flores",
     "c": "Figuras",
-    "p": 1100,
-    "d": "Muñeca de vestido verde bordado, falda floral y tocado de flores multicolores. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 350,
+    "d": "Muñeca de vestido verde bordado, falda floral y tocado de flores multicolores.",
     "f": "extra-049",
     "photos": [
       "extra-049"
@@ -392,8 +392,8 @@ export const NEW_PRODUCTS = [
     "id": 52,
     "n": "Alebrije de venado negro con flores",
     "c": "Alebrijes",
-    "p": 1500,
-    "d": "Venado estilizado de cuerpo negro, franjas de colores y flores pintadas a mano. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 300,
+    "d": "Venado estilizado de cuerpo negro, franjas de colores y flores pintadas a mano.",
     "f": "extra-051",
     "photos": [
       "extra-051"
@@ -425,8 +425,8 @@ export const NEW_PRODUCTS = [
     "id": 55,
     "n": "Cascanueces miniatura bajo campana",
     "c": "Navidad",
-    "p": 1000,
-    "d": "Pequeño cascanueces de uniforme rojo y azul dentro de una escena de nieve. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 350,
+    "d": "Pequeño cascanueces de uniforme rojo y azul dentro de una escena de nieve.",
     "f": "extra-054",
     "photos": [
       "extra-054"
@@ -445,10 +445,10 @@ export const NEW_PRODUCTS = [
   },
   {
     "id": 57,
-    "n": "Escena navideña de Snoopy y amigos",
+    "n": "Joven con su juguete",
     "c": "Navidad",
-    "p": 1800,
-    "d": "Figuras de invierno sobre una base decorada con nieve, gorros y detalles de temporada. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 1000,
+    "d": "Un joven con chamarra roja y su juguete, modelados a mano sobre una base decorativa.",
     "f": "extra-056",
     "photos": [
       "extra-056",
@@ -459,8 +459,8 @@ export const NEW_PRODUCTS = [
     "id": 58,
     "n": "Santa Claus de barba blanca y tartán",
     "c": "Navidad",
-    "p": 1600,
-    "d": "Primer plano de Santa con barba blanca, gorro tejido y abrigo de cuadros rojos. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 1350,
+    "d": "Primer plano de Santa con barba blanca, gorro tejido y abrigo de cuadros rojos.",
     "f": "extra-057",
     "photos": [
       "extra-057"
@@ -514,8 +514,8 @@ export const NEW_PRODUCTS = [
     "id": 63,
     "n": "Colección de cactus en repisa",
     "c": "Decoración",
-    "p": 2600,
-    "d": "Conjunto de pequeñas plantas y cactus decorativos acomodados en una repisa de exhibición. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 1500,
+    "d": "Conjunto de pequeñas plantas y cactus decorativos acomodados en una repisa de exhibición.",
     "f": "extra-063",
     "photos": [
       "extra-063"
@@ -549,8 +549,8 @@ export const NEW_PRODUCTS = [
     "id": 66,
     "n": "Corazón plateado de placas",
     "c": "Decoración",
-    "p": 1300,
-    "d": "Corazón escultórico con placas texturizadas y acabado plateado sobre una base oscura. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 350,
+    "d": "Corazón escultórico con placas texturizadas y acabado plateado sobre una base oscura.",
     "f": "extra-068",
     "photos": [
       "extra-068",
@@ -573,8 +573,8 @@ export const NEW_PRODUCTS = [
     "id": 68,
     "n": "Escuela miniatura de techo morado",
     "c": "Dioramas",
-    "p": 3500,
-    "d": "Edificio escolar en miniatura con reloj, techo morado y personajes en la entrada. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 1700,
+    "d": "Edificio escolar en miniatura con reloj, techo morado y personajes en la entrada.",
     "f": "extra-072",
     "photos": [
       "extra-072",
@@ -607,8 +607,8 @@ export const NEW_PRODUCTS = [
     "id": 71,
     "n": "Calaca guardiana con calabaza",
     "c": "Halloween",
-    "p": 2800,
-    "d": "Escena de Día de Muertos con calaca de pie, calabaza encendida y fondo floral. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 1200,
+    "d": "Escena de Día de Muertos con calaca de pie, calabaza encendida y fondo floral.",
     "f": "extra-075",
     "photos": [
       "extra-075"
@@ -618,8 +618,8 @@ export const NEW_PRODUCTS = [
     "id": 72,
     "n": "Alebrije dragón verde de alas rosas",
     "c": "Alebrijes",
-    "p": 1800,
-    "d": "Dragón fantástico de cuerpo verde, alas rosadas y patrones de varios colores. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 750,
+    "d": "Dragón fantástico de cuerpo verde, alas rosadas y patrones de varios colores.",
     "f": "extra-076",
     "photos": [
       "extra-076"
@@ -641,8 +641,8 @@ export const NEW_PRODUCTS = [
     "id": 74,
     "n": "Alebrije de ave multicolor",
     "c": "Alebrijes",
-    "p": 1300,
-    "d": "Ave fantástica de cuello largo y patrones geométricos en tonos azules, naranjas y verdes. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 350,
+    "d": "Ave fantástica de cuello largo y patrones geométricos en tonos azules, naranjas y verdes.",
     "f": "extra-079",
     "photos": [
       "extra-079"
@@ -663,8 +663,8 @@ export const NEW_PRODUCTS = [
     "id": 76,
     "n": "Cascanueces de uniforme azul y rosa",
     "c": "Navidad",
-    "p": 1000,
-    "d": "Cascanueces miniatura con gorro azul, uniforme rosa y base verde decorativa. Precio sugerido; confirma medidas y disponibilidad.",
+    "p": 300,
+    "d": "Cascanueces miniatura con gorro azul, uniforme rosa y base verde decorativa.",
     "f": "extra-081",
     "photos": [
       "extra-081"
@@ -961,7 +961,7 @@ export const NEW_GALLERY = [
   ],
   [
     "extra-056",
-    "Escena navideña de Snoopy y amigos",
+    "Joven con su juguete",
     "Navidad"
   ],
   [
@@ -971,7 +971,7 @@ export const NEW_GALLERY = [
   ],
   [
     "extra-058",
-    "Escena navideña de Snoopy y amigos",
+    "Joven con su juguete",
     "Navidad"
   ],
   [
