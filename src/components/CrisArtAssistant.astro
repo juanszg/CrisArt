@@ -1,0 +1,23 @@
+<button class="help-launcher" type="button" popovertarget="help-chat" aria-label="Abrir asistente de Cris Art">?</button>
+<aside popover="auto" id="help-chat" aria-labelledby="help-title">
+  <div class="help-heading">
+    <h2 id="help-title">Asistente de Cris Art</h2>
+    <button type="button" popovertarget="help-chat" popovertargetaction="hide" aria-label="Cerrar asistente">×</button>
+  </div>
+  <p>¡Hola! ¿Qué quieres hacer hoy?</p>
+  <div class="help-actions">
+    <button data-go="shop" data-to="tienda">Ver la tienda</button>
+    <button data-go="art">Explorar la galería</button>
+    <button data-go="home" data-to="taller">Ver el taller</button>
+    <button data-go="home" data-to="faq">Preguntas frecuentes</button>
+  </div>
+  <form id="help-search">
+    <label for="help-query">Busca una pieza por nombre o número</label>
+    <div>
+      <input id="help-query" type="search" placeholder="Catrina azul o #01" required maxlength="90" />
+      <button type="submit">Buscar</button>
+    </div>
+  </form>
+  <p id="help-response" role="status"></p>
+  <a href="https://wa.me/525543583381?text=Hola%20Cris%2C%20tengo%20una%20pregunta" target="_blank" rel="noopener noreferrer">Hablar con Cris por WhatsApp ↗</a>
+</aside>

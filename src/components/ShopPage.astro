@@ -2,6 +2,10 @@
 import ProductCatalogSection from './ProductCatalogSection.astro';
 ---
 <div class="view" id="v-shop">
-  <div class="ph"><div class="wrap"><h1>Tienda<br>y arte</h1></div></div>
+  <div class="catalog-tiles" aria-hidden="true"></div>
+  <div class="ph shop-hero">
+    <div class="shop-hero__tiles" aria-hidden="true"></div>
+    <div class="wrap"><h1>Tienda<br>y arte</h1></div>
+  </div>
   <ProductCatalogSection />
 </div>

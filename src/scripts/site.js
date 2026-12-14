@@ -15,7 +15,8 @@ function art(seed,bg){const r=rnd(seed*97+3),pick=()=>C[Math.floor(r()*4)];let b
  s+=`<rect x="${r()*45}" y="${r()*45}" width="${25+r()*30}" height="${25+r()*30}" fill="${f()}" transform="rotate(${Math.floor(r()*4)*15} 50 50)"/>`;
  s+=`<polygon points="${r()*40},100 ${40+r()*30},${30+r()*30} 100,100" fill="${f()}"/>`;
  s+=`<path d="M${r()*30} ${r()*30}H${60+r()*40}" stroke="${C[3]}" stroke-width="3"/><circle cx="${r()*100}" cy="${r()*100}" r="5" fill="${C[3]}"/></svg>`;return s}
-const thumb=(o)=>o.f?`<img loading="lazy" src="${PH[o.f]}" alt="${o.n}">`:o.img?`<div style="background:${o.bg};display:grid;place-items:center"><img src="${IMG[o.img]}" alt="" style="mix-blend-mode:multiply;object-fit:contain"></div>`:art(o.s,o.bg);
+const optimizedPhoto = (key, compact = false) => `/img/optimized/${key}${compact ? "-480" : ""}.webp`;
+const thumb=(o)=>o.f?`<img loading="lazy" decoding="async" src="${optimizedPhoto(o.f,true)}" alt="${o.n}">`:o.img?`<div style="background:${o.bg};display:grid;place-items:center"><img src="${IMG[o.img]}" alt="" style="mix-blend-mode:multiply;object-fit:contain"></div>`:art(o.s,o.bg);
 
 /* ---- navegación con transición ---- */
 const wipe=$('#wipe');let cur='home',busy=false,shopAlertShown=false;
@@ -23,7 +24,7 @@ function go(v,to){
  if(busy)return;busy=true;closeCart();
  const swap=()=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));cur=v;
-  scrollTo(0,0);if(v==='shop'){renderGrid();if(!shopAlertShown){showShopAlert();shopAlertShown=true}}observe();setTimeout(observe,100);if(to)setTimeout(()=>document.getElementById(to)?.scrollIntoView(),50)};
+  scrollTo(0,0);if(v==='shop'){renderGrid();if(!shopAlertShown){showShopAlert();shopAlertShown=true}}if(v==='art'&&!galleryRendered)renderGal();scheduleViewportUpdate();if(to)setTimeout(()=>document.getElementById(to)?.scrollIntoView(),50)};
  if(v===cur){busy=false;if(to)document.getElementById(to)?.scrollIntoView({behavior:'smooth'});return}
  wipe.classList.remove('out');wipe.classList.add('in');
  setTimeout(()=>{swap();wipe.classList.add('out');wipe.classList.remove('in')},780);
@@ -33,13 +34,50 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 const menuToggle=$('#menuToggle'),primaryNav=$('#primaryNav');menuToggle.onclick=()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');primaryNav.classList.toggle('open',open)};primaryNav.addEventListener('click',e=>{if(e.target.closest('[data-go]')){menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú');primaryNav.classList.remove('open')}});
 
 /* ---- tienda ---- */
+const helpChat = $('#help-chat');
+const helpQuery = $('#help-query');
+const helpResponse = $('#help-response');
+helpChat.addEventListener('click', event => {
+  if (event.target.closest('[data-go]')) helpChat.hidePopover();
+});
+
+function normalizeSearch(text) {
+  return text.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/^#?0*(\d+)$/, '$1');
+}
+
+function matchesProduct(product, index, query) {
+  return String(index + 1) === query || normalizeSearch(product.n).includes(query);
+}
+
+helpQuery.oninput = () => { helpResponse.textContent = ''; };
+$('#help-search').onsubmit = event => {
+  event.preventDefault();
+  const query = normalizeSearch(helpQuery.value);
+  if (!query || !PRODUCTS.some((product, index) => matchesProduct(product, index, query))) {
+    helpResponse.textContent = 'No encontré esa pieza. Prueba con una palabra del título o con el número de la tarjeta.';
+    helpQuery.focus();
+    return;
+  }
+  if (busy) {
+    helpResponse.textContent = 'La página está cambiando. Vuelve a pulsar Buscar en un momento.';
+    return;
+  }
+  $('#productSearch').value = helpQuery.value.trim();
+  $('#priceFilter').value = $('#sizeFilter').value = 'all';
+  filter = 'Todo';
+  for (const chip of $('#chips').children) chip.classList.toggle('on', chip.textContent === filter);
+  helpChat.hidePopover();
+  if (cur === 'shop') renderGrid();
+  go('shop', 'grid');
+};
 let filter='Todo';
 const cats=['Todo',...new Set(PRODUCTS.map(p=>p.c))];
 $('#chips').innerHTML=cats.map(c=>`<button class="${c===filter?'on':''}">${c}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.textContent;[...$('#chips').children].forEach(x=>x.classList.toggle('on',x===b));renderGrid()};
 $('#priceFilter').onchange=renderGrid;$('#sizeFilter').onchange=renderGrid;$('#productSearch').oninput=renderGrid;
 $('#productColumns').onclick=()=>{const two=$('#grid').classList.toggle('two-columns');$('#productColumns').setAttribute('aria-pressed',String(two));$('#productColumns').textContent=two?'Ver 1 columna':'Ver 2 columnas'};
-function renderGrid(){const price=$('#priceFilter').value,size=$('#sizeFilter').value,query=$('#productSearch').value.trim().toLocaleLowerCase('es-MX');const shown=PRODUCTS.filter((p,index)=>(filter==='Todo'||p.c===filter)&&(size==='all'||p.size===size)&&(price==='all'||price==='under-1000'&&p.p<1000||price==='1000-1999'&&p.p>=1000&&p.p<2000||price==='2000-2999'&&p.p>=2000&&p.p<3000||price==='3000-plus'&&p.p>=3000)&&(!query||p.n.toLocaleLowerCase('es-MX').includes(query)||String(index+1)===query));$('#grid').innerHTML=shown.map((p,i)=>`<article class="card" style="animation-delay:${i*70}ms"><div class="im">${thumb(p)}</div>${p.photos?.length>1?`<button class="views" data-views="${p.id}">Ver ${p.photos.length} fotos</button>`:""}<div class="tx"><span class="product-number">${String(PRODUCTS.indexOf(p)+1).padStart(2,'0')}</span><h3>${p.n}</h3><p>${p.d}</p><div class="pr"><b>${money(p.p)}</b><button class="add" data-id="${p.id}">Agregar</button></div></div></article>`).join('')}
+function renderGrid(){const price=$('#priceFilter').value,size=$('#sizeFilter').value,query=normalizeSearch($('#productSearch').value);const shown=PRODUCTS.filter((p,index)=>(filter==='Todo'||p.c===filter)&&(size==='all'||p.size===size)&&(price==='all'||price==='under-1000'&&p.p<1000||price==='1000-1999'&&p.p>=1000&&p.p<2000||price==='2000-2999'&&p.p>=2000&&p.p<3000||price==='3000-plus'&&p.p>=3000)&&(!query||matchesProduct(p,index,query)));$('#grid').innerHTML=shown.map((p,i)=>`<article class="card" style="animation-delay:${Math.min(i, 6)*45}ms"><div class="im">${thumb(p)}</div>${p.photos?.length>1?`<button class="views" data-views="${p.id}">Ver ${p.photos.length} fotos</button>`:""}<div class="tx"><span class="product-number">${String(PRODUCTS.indexOf(p)+1).padStart(2,'0')}</span><h3>${p.n}</h3><p>${p.d}</p><div class="pr"><b>${money(p.p)}</b><button class="add" data-id="${p.id}">Agregar</button></div></div></article>`).join('')}
 function showShopAlert(){const alert=$('#shopAlert');alert.classList.add('on');alert.setAttribute('aria-hidden','false');$('#shopAlertClose').focus()}
 const announcements=['Técnica mixta','100 % elaborado a mano','Piezas únicas hechas con cariño','Pedidos con un mes de anticipación','Muchas gracias por tu apoyo ❤️'];let announcementIndex=0;setInterval(()=>{const el=$('#shopAnnouncementText');if(!el)return;announcementIndex=(announcementIndex+1)%announcements.length;el.classList.add('changing');setTimeout(()=>{el.textContent=announcements[announcementIndex];el.className=`announcement-color-${announcementIndex}`;el.classList.remove('changing')},250)},3200);
 function closeShopAlert(){const alert=$('#shopAlert');alert.classList.remove('on');alert.setAttribute('aria-hidden','true')}
@@ -49,20 +87,131 @@ let gf='Todo',list=[],li=0;
 const gcats=['Todo',...new Set(GAL.map(g=>g[2]))];
 $('#gchips').innerHTML=gcats.map(c=>`<button class="${c===gf?'on':''}">${c}</button>`).join('');
 $('#gchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;gf=b.textContent;[...$('#gchips').children].forEach(x=>x.classList.toggle('on',x===b));renderGal()};
-function renderGal(){list=GAL.filter(g=>gf==='Todo'||g[2]===gf);$('#gal').innerHTML=list.map((g,i)=>`<button data-i="${i}" aria-label="${g[1]}"><img loading="lazy" src="${PH[g[0]]}" alt="${g[1]}"><span>${g[1]}</span></button>`).join('')}
+let galleryRendered=false;
+function renderGal(){galleryRendered=true;list=GAL.filter(g=>gf==='Todo'||g[2]===gf);$('#gal').innerHTML=list.map((g,i)=>`<button data-i="${i}" aria-label="${g[1]}"><img loading="lazy" decoding="async" src="${optimizedPhoto(g[0],true)}" alt="${g[1]}"><span>${g[1]}</span></button>`).join('')}
 let lightboxFocus=null;
 function openLightbox(){if($('#lb').classList.contains('on'))return;lightboxFocus=document.activeElement;$('#lb').classList.add('on');$('#lb').setAttribute('aria-hidden','false');document.body.classList.add('lightbox-open');$('#lclose').focus()}
-function show(i){if(!list.length)return;li=(i+list.length)%list.length;const g=list[li],src=PH[g[0]]||g[0];$('#lbc').innerHTML=`<img src="${src}" alt="${g[1]}"><p><b>${g[1]}</b>${g[2]} · ${li+1} de ${list.length}</p>`;openLightbox()}
+const lightbox = $('#lb');
+const track = document.createElement('div');
+track.className = 'photo-track';
+const caption = document.createElement('p');
+$('#lbc').replaceChildren(track, caption);
+let drag = null;
+let slide = null;
+
+function resetSlide() {
+  drag = null;
+  slide?.cancel();
+  slide = null;
+  track.style.transform = '';
+}
+
+function show(index) {
+  if (!list.length) return;
+  resetSlide();
+  li = (index + list.length) % list.length;
+  const images = [-1, 0, 1].map(offset => {
+    const [key, title] = list[(li + offset + list.length) % list.length];
+    const src = PH[key] ? optimizedPhoto(key) : key;
+    const img = [...track.children].find(item => item.getAttribute('src') === src);
+    const photo = img || new Image();
+    if (img) img.remove();
+    photo.alt = offset === 0 ? title : '';
+    photo.fetchPriority = offset === 0 ? 'high' : 'low';
+    if (!img) photo.src = src;
+    return photo;
+  });
+  track.replaceChildren(...images);
+  const [, title, category] = list[li];
+  const name = document.createElement('b');
+  name.textContent = title;
+  caption.replaceChildren(name, category + ' · ' + (li + 1) + ' de ' + list.length);
+  openLightbox();
+}
 const recentWorks=[...document.querySelectorAll('#obra [data-recent-index]')].map(el=>{const img=el.querySelector('img'),title=el.querySelector('figcaption strong')?.textContent.trim()||img.alt;return[img.getAttribute('src'),title,'Obra reciente']});
 function showRecent(index){list=recentWorks;show(index)}
+const featuredPieces = [...document.querySelectorAll('.featured-art figure')];
+const featuredPhotos = featuredPieces.map(figure => {
+  const image = figure.querySelector('img');
+  return [image.getAttribute('src'), image.alt, 'Piezas destacadas'];
+});
+featuredPieces.forEach((figure, index) => {
+  figure.addEventListener('click', () => {
+    figure.querySelector('button').focus({ preventScroll: true });
+    list = featuredPhotos;
+    show(index);
+  });
+});
 $('#obra').addEventListener('click',e=>{const item=e.target.closest('[data-recent-index]');if(item)showRecent(+item.dataset.recentIndex)});
 $('#obra').addEventListener('keydown',e=>{const item=e.target.closest('[data-recent-index]');if(item&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showRecent(+item.dataset.recentIndex)}});
 $('#gal').onclick=e=>{const b=e.target.closest('button');if(b){list=GAL.filter(g=>gf==='Todo'||g[2]===gf);show(+b.dataset.i)}};
-const closeLb=()=>{if(!$('#lb').classList.contains('on'))return;$('#lb').classList.remove('on');$('#lb').setAttribute('aria-hidden','true');document.body.classList.remove('lightbox-open');lightboxFocus?.focus?.();lightboxFocus=null};
+const closeLb=()=>{if(!$('#lb').classList.contains('on'))return;resetSlide();$('#lb').classList.remove('on');$('#lb').setAttribute('aria-hidden','true');document.body.classList.remove('lightbox-open');lightboxFocus?.focus?.();lightboxFocus=null};
 $('#lb').onclick=e=>{if(e.target.id==='lb')closeLb()};
 $('#lclose').onclick=closeLb;$('#lprev').onclick=()=>show(li-1);$('#lnext').onclick=()=>show(li+1);
+
+function trackPosition(distance) {
+  return 'translate3d(calc(-100% + ' + distance + 'px), 0, 0)';
+}
+
+function settleSlide(direction) {
+  const { width, distance } = drag;
+  drag = null;
+  if (reducedMotion.matches || !track.animate || (!direction && !distance)) {
+    if (direction) show(li + direction);
+    else resetSlide();
+    return;
+  }
+  slide = track.animate([
+    { transform: trackPosition(distance) },
+    { transform: trackPosition(-direction * width) }
+  ], {
+    duration: direction ? 310 : 230,
+    easing: 'cubic-bezier(.22,.72,.22,1)',
+    fill: 'forwards'
+  });
+  const currentSlide = slide;
+  slide.onfinish = () => {
+    if (slide !== currentSlide) return;
+    if (direction) show(li + direction);
+    else resetSlide();
+  };
+}
+
+lightbox.addEventListener('touchstart', event => {
+  if (slide) return;
+  if (drag) resetSlide();
+  if (list.length < 2 || event.touches.length !== 1) return;
+  if (!event.target.closest('#lbc') || window.visualViewport?.scale > 1) return;
+  const touch = event.touches[0];
+  drag = { x: touch.clientX, y: touch.clientY, width: track.clientWidth, distance: 0 };
+}, { passive: true });
+
+lightbox.addEventListener('touchmove', event => {
+  if (!drag) return;
+  if (event.touches.length !== 1 || window.visualViewport?.scale > 1) {
+    resetSlide();
+    return;
+  }
+  const touch = event.touches[0];
+  const dx = touch.clientX - drag.x;
+  const dy = touch.clientY - drag.y;
+  if (!drag.distance && Math.abs(dx) < Math.max(5, Math.abs(dy) * 1.5)) return;
+  drag.distance = Math.max(-drag.width, Math.min(drag.width, dx));
+  if (!reducedMotion.matches) track.style.transform = trackPosition(drag.distance);
+}, { passive: true });
+
+lightbox.addEventListener('touchcancel', () => {
+  if (drag) settleSlide(0);
+});
+lightbox.addEventListener('touchend', event => {
+  if (!drag) return;
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - drag.x;
+  const dy = touch.clientY - drag.y;
+  const advance = Math.abs(dx) >= 42 && Math.abs(dx) >= Math.abs(dy) * 1.5;
+  settleSlide(advance ? -Math.sign(dx) : 0);
+}, { passive: true });
 addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1);if(e.key==='Escape')closeLb();if(e.key==='Tab'){const controls=[...$('#lb').querySelectorAll('button')],first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-renderGal();
 document.querySelectorAll('[data-ph]').forEach(i=>i.src=PH[i.dataset.ph]);
 
 /* ---- carrito ---- */
@@ -85,10 +234,28 @@ const words=['Catrinas','Papel maché','Porcelana fría','Talavera','Hecho a man
 $('#mq').innerHTML=[...words,...words].map(w=>`<span>${w}</span><span>●</span><span>▲</span>`).join('');
 $('#mq').innerHTML+=$('#mq').innerHTML;
 function observe(){document.querySelectorAll('.view.on .rv:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.88)e.classList.add('in')})}
-addEventListener('scroll',observe,{passive:true});addEventListener('resize',observe);
-observe();setTimeout(observe,300);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const shopHero = $('.shop-hero');
+const catalogTiles = $('.catalog-tiles');
+let viewportFrame = 0;
+function scheduleViewportUpdate() {
+  if (viewportFrame) return;
+  viewportFrame = requestAnimationFrame(() => {
+    viewportFrame = 0;
+    if (cur === 'shop' && !reducedMotion.matches) {
+      const top = shopHero.getBoundingClientRect().top;
+      const offset = Math.max(0, Math.min(60, -top * .24));
+      shopHero.style.setProperty('--tile-offset', offset + 'px');
+      catalogTiles.style.transform = 'translateY(-' + ((scrollY * .16) % 176) + 'px)';
+    }
+    observe();
+  });
+}
+addEventListener('scroll', scheduleViewportUpdate, { passive: true });
+addEventListener('resize', scheduleViewportUpdate);
+scheduleViewportUpdate();
 const st=$('#stage');
-addEventListener('pointermove',e=>{if(cur!=='home')return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+addEventListener('pointermove',e=>{if(cur!=='home'||e.pointerType!=='mouse'||reducedMotion.matches)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
  st.querySelectorAll('.sh').forEach(s=>{const d=+s.dataset.d;s.style.transform=`translate(${x*d}px,${y*d}px)`})});
 draw();
 

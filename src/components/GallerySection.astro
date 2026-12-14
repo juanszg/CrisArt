@@ -1,21 +1,135 @@
 ---
 ---
 <section id="galeria" class="art-page"><div class="wrap">
-    <header class="banner" aria-labelledby="galleryTitle">
-      <div class="stage" aria-hidden="true">
-        <svg class="deco" viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice"><polygon points="300,12 300,120 190,12" fill="#f6efe0"/><path d="M0 110 A90 90 0 0 1 180 110Z" fill="#e63a2e" opacity=".9" transform="translate(-30 -20)"/><g fill="#111"><rect x="210" y="150" width="90" height="8"/><rect x="210" y="166" width="90" height="8"/></g></svg>
-        <div class="b b1"><span class="sh"></span><span class="ball"></span></div><div class="b b2"><span class="sh"></span><span class="ball"></span></div><div class="b b3"><span class="sh"></span><span class="ball"></span></div><div class="b b4"><span class="sh"></span><span class="ball"></span></div><div class="b b5"><span class="sh"></span><span class="ball"></span></div><div class="floor"></div>
+    <div class="art-dance" aria-labelledby="galleryTitle">
+      <div class="art-dance__text">
+        <p>Galería Cris Art</p>
+        <h1 id="galleryTitle">Toda su <em>arte</em></h1>
+        <span>Catrinas, calacas y dioramas hechos a mano.</span>
       </div>
-      <div class="title"><p class="eyebrow"><i></i>Galería Cris Art</p><h1 id="galleryTitle"><span>Toda su</span><span class="arte">arte</span></h1></div>
-      <div class="copy"><p>Catrinas, calacas, personajes, dioramas y piezas de temporada: <b>todo hecho a mano.</b></p><span class="cta">Toca una pieza para verla grande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 4v15M5 13l7 7 7-7"/></svg></span></div>
-    </header>
+      <div class="art-dance__shapes" aria-hidden="true">
+        <i class="sun"></i><i class="arch"></i><i class="triangle"></i>
+        <i class="disc"></i><i class="steps"></i><i class="ring"></i>
+      </div>
+    </div>
     <div class="featured-art"><h2>Piezas destacadas</h2><div class="featured-art__grid">
-      <figure class="work-card--collection"><img src="/img/banner/calaverasbanner.jpeg" alt="Tradición que florece"><figcaption>Tradición que florece</figcaption></figure>
-      <figure class="work-card--blue"><img src="/img/banner/calaverastrio.jpeg" alt="Tres almas, tres colores"><figcaption>Tres almas, tres colores</figcaption></figure>
-      <figure class="work-card--collection"><img src="/img/catalog/catrinasofrenda.png" alt="Colección de catrinas"><figcaption>Colección de catrinas</figcaption></figure>
-      <figure class="work-card--blue"><img src="/img/catalog/catrinazaulnueva.png" alt="Catrina azul de girasoles"><figcaption>Catrina azul de girasoles</figcaption></figure>
-      <figure class="work-card--scarecrow"><img src="/img/catalog/espantapajarosotonal.png" alt="Espantapájaros del maizal"><figcaption>Espantapájaros del maizal</figcaption></figure>
+      <figure class="work-card--collection"><img src="/img/optimized/calaverasbanner.webp" srcset="/img/optimized/calaverasbanner-480.webp 480w, /img/optimized/calaverasbanner.webp 1280w" sizes="(max-width: 860px) 92vw, 45vw" decoding="async" loading="lazy" alt="Tradición que florece"><figcaption><button type="button" aria-haspopup="dialog">Tradición que florece</button></figcaption></figure>
+      <figure class="work-card--blue"><img src="/img/optimized/calaverastrio.webp" srcset="/img/optimized/calaverastrio-480.webp 480w, /img/optimized/calaverastrio.webp 1280w" sizes="(max-width: 860px) 92vw, 45vw" decoding="async" loading="lazy" alt="Tres almas, tres colores"><figcaption><button type="button" aria-haspopup="dialog">Tres almas, tres colores</button></figcaption></figure>
+      <figure class="work-card--collection"><img src="/img/optimized/catrinasofrenda.webp" srcset="/img/optimized/catrinasofrenda-480.webp 480w, /img/optimized/catrinasofrenda.webp 1254w" sizes="(max-width: 860px) 92vw, 45vw" decoding="async" loading="lazy" alt="Colección de catrinas"><figcaption><button type="button" aria-haspopup="dialog">Colección de catrinas</button></figcaption></figure>
+      <figure class="work-card--blue"><img src="/img/optimized/catrinazaulnueva.webp" srcset="/img/optimized/catrinazaulnueva-480.webp 480w, /img/optimized/catrinazaulnueva.webp 1086w" sizes="(max-width: 860px) 92vw, 45vw" decoding="async" loading="lazy" alt="Catrina azul de girasoles"><figcaption><button type="button" aria-haspopup="dialog">Catrina azul de girasoles</button></figcaption></figure>
+      <figure class="work-card--scarecrow"><img src="/img/optimized/espantapajarosotonal.webp" srcset="/img/optimized/espantapajarosotonal-480.webp 480w, /img/optimized/espantapajarosotonal.webp 1254w" sizes="(max-width: 860px) 92vw, 45vw" decoding="async" loading="lazy" alt="Espantapájaros del maizal"><figcaption><button type="button" aria-haspopup="dialog">Espantapájaros del maizal</button></figcaption></figure>
     </div></div>
     <div class="chips" id="gchips"></div>
     <div class="gal" id="gal"></div>
   </div></section>
+
+<style>
+  .featured-art figure { cursor: zoom-in; }
+  .featured-art button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    text-align: inherit;
+    cursor: zoom-in;
+  }
+  .art-dance {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 36px;
+    padding: clamp(24px, 3vw, 52px) 5%;
+    border-radius: 24px;
+    background: #172e69;
+    color: #fff7e7;
+    box-shadow: 0 12px 28px #11245c30;
+    font-family: Jost, var(--sans);
+  }
+  .art-dance p {
+    margin: 0;
+    font-size: .83rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #96e3cd;
+  }
+  .art-dance h1 {
+    margin: .14em 0;
+    font-size: clamp(2.5rem, 6.6vw, 7.6rem);
+    letter-spacing: -.045em;
+  }
+  .art-dance em { color: #ffcf58; }
+  .art-dance__shapes {
+    position: relative;
+    width: 100%;
+    max-width: 590px;
+    justify-self: center;
+    aspect-ratio: 2.8;
+  }
+  :where(.art-dance) i {
+    position: absolute;
+    aspect-ratio: 1;
+    animation: sway 9s ease-in-out infinite alternate;
+  }
+  .sun {
+    width: 25%;
+    top: 5%;
+    left: 6%;
+    border-radius: 50%;
+    background: #ffcc52;
+  }
+  .arch {
+    left: 15%;
+    bottom: 0;
+    width: 27%;
+    border-radius: 50% 50% 0 0;
+    background: repeating-radial-gradient(circle at 50% 100%, #ff7969 0 7%, #172e69 7.5% 11%);
+    animation-delay: -4s;
+  }
+  .triangle {
+    width: 21%;
+    top: 4%;
+    left: 39%;
+    background: #9ce3cd;
+    clip-path: polygon(50% 0,100% 100%,0 100%);
+    rotate: 15deg;
+    animation-delay: -7s;
+  }
+  .disc {
+    left: 50%;
+    bottom: 2%;
+    width: 14%;
+    background: #a79aff;
+    border-radius: 50%;
+    animation-delay: -2s;
+  }
+  .steps {
+    width: 28%;
+    right: 6%;
+    bottom: 2%;
+    background: #ff7969;
+    clip-path: polygon(0 66%,33% 66%,33% 33%,66% 33%,66% 0,100% 0,100% 100%,0 100%);
+    animation-delay: -6s;
+  }
+  .ring {
+    width: 21%;
+    left: 66%;
+    top: -4%;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 42%, #fff7e7 43%);
+    animation-delay: -3s;
+  }
+  @keyframes sway {
+    0% { transform: translate(-3%, 4%) rotate(-6deg); }
+    50% { transform: translate(4%, -7%) rotate(3deg); }
+    100% { transform: translate(7%, 3%) rotate(9deg); }
+  }
+  @media (max-width: 700px) {
+    .art-dance { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+    .art-dance h1 { font-size: clamp(2.4rem, 11vw, 4.6rem); }
+    .art-dance__shapes { max-width: 340px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .art-dance i { animation: none; }
+  }
+</style>
